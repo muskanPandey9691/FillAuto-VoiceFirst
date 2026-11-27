@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142b4a">
+  <title>FillAuto — Forms made easier by voice</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-icon">F</span> FillAuto</a>
+  <span class="top-caption">Voice-first public service assistant</span>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="eyebrow"><span class="live-dot"></span> BUILD FOR BHARAT · PROTOTYPE</div>
+    <h1>Government forms,<br><em>made easier by voice.</em></h1>
+    <p>Answer simple questions in Hindi or English. FillAuto listens, fills the form and reads your answers back before you confirm.</p>
+  </section>
+
+  <section class="language-bar">
+    <div><strong>Choose your language</strong><small>भाषा चुनें / Select the language you are comfortable speaking</small></div>
+    <div class="language-switch" role="group" aria-label="Choose language">
+      <button id="hindi-btn" class="lang-btn active" type="button">हिन्दी</button>
+      <button id="english-btn" class="lang-btn" type="button">English</button>
+    </div>
+  </section>
+
+  <section class="layout">
+    <aside class="sidebar">
+      <div class="eyebrow">YOUR APPLICATION</div>
+      <h2 id="form-name">छात्रवृत्ति आवेदन</h2>
+      <p id="form-desc">एक नमूना छात्रवृत्ति फॉर्म।</p>
+      <ol id="steps" class="steps"></ol>
+      <div class="privacy"><strong>Privacy for this demo</strong><br>Use fictional sample details only. Do not enter Aadhaar, bank account details, passwords or other sensitive information.</div>
+    </aside>
+
+    <section class="main-card" id="question-card">
+      <div class="card-top">
+        <div><div class="eyebrow" id="step-count">STEP 1 OF 8</div><h2 id="question-title">आपका पूरा नाम क्या है?</h2><p id="question-subtitle">What is your full name?</p></div>
+        <div class="counter" id="counter">1/8</div>
+      </div>
+
+      <div class="assistant">
+        <div class="assistant-avatar">F</div>
+        <div class="assistant-copy"><strong id="assistant-name">FillAuto सहायक</strong><span id="assistant-prompt">कृपया अपना पूरा नाम बताइए।</span></div>
+        <button class="listen-btn" id="read-question" type="button" title="Read question aloud" aria-label="Read question aloud">🔊</button>
+      </div>
+
+      <label for="answer">आपका जवाब / Your answer</label>
+      <textarea id="answer" rows="3" placeholder="माइक दबाकर बोलें या यहाँ लिखें..."></textarea>
+
+      <div class="voice-panel">
+        <button id="mic-btn" class="mic-button" type="button" aria-label="Start voice input"><span id="mic-symbol">●</span></button>
+        <div class="voice-copy"><strong id="mic-title">बोलने के लिए माइक दबाएँ</strong><span id="mic-help">आपका जवाब अपने आप टेक्स्ट में बदलेगा। जरूरत हो तो आप टाइप भी कर सकते हैं।</span></div>
+        <span class="voice-status" id="voice-status">READY</span>
+      </div>
+      <p class="compat-note" id="compat-note">Voice input works in supported browsers such as Chrome and Edge. Allow microphone access when asked.</p>
+      <p class="error" id="error" role="alert"></p>
+      <div class="actions"><button id="back" class="btn secondary" type="button" disabled>पीछे</button><button id="next" class="btn primary" type="button">आगे बढ़ें →</button></div>
+    </section>
+  </section>
+
+  <section id="review-card" class="review-card hidden">
+    <div class="eyebrow">FINAL CHECK · अंतिम जाँच</div>
+    <h2 id="review-title">अपने जवाब जाँचें</h2>
+    <p id="review-description">FillAuto आपके जवाब पढ़कर सुनाएगा। आवेदन बनाने से पहले सभी जानकारी जाँच लें।</p>
+    <div id="review-items" class="review-grid"></div>
+    <div class="review-actions">
+      <button id="read-summary" class="btn secondary" type="button">🔊 जवाब सुनें</button>
+      <label class="confirm"><input id="confirm" type="checkbox"> <span id="confirm-label">मैंने सभी जानकारी जाँच ली है और इसकी पुष्टि करता/करती हूँ।</span></label>
+    </div>
+    <div class="actions"><button id="edit" class="btn secondary" type="button">जवाब बदलें</button><button id="generate" class="btn primary" type="button" disabled>डेमो आवेदन बनाएँ →</button></div>
+    <div id="result" class="result hidden"></div>
+  </section>
+  <footer>FillAuto is a hackathon prototype. It does not submit applications to government portals, verify eligibility or guarantee approval.</footer>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
